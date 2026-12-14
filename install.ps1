@@ -648,7 +648,7 @@ function Test-Harness([string]$H, [bool]$All) {
     $name = Get-ProductName $H
 
     if (-not (Test-Path -LiteralPath $dst -PathType Container)) {
-        if ($All) { Say "${name}: not installed" }
+        if ($All) { Say "${name}: skill not installed here" }
         else {
             Say "${name}: FAIL, not installed at $(Get-Relative $dst)"
             $script:Failed = $true

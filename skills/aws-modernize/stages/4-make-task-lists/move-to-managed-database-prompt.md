@@ -28,7 +28,7 @@ After approval, perform the following:
 3. Create the '/outputs/tasks/database/' directory
 4. Create separate files for each phase's task list
 
-Tell me to type 'I have answered all task list generation questions in plan.md.' after completing all answers.
+Tell me to let you know when I have completed all answers, for example by typing 'I have answered all task list generation questions in plan.md.' or the same in my own language.
 
 **Follow-up question process**:
 After reviewing the task list, if additional information is needed about migration strategy, downtime plan, data validation methods, etc., immediately write follow-up questions in plan.md and notify me: "I have added follow-up questions to plan.md. Please provide your answers." Do not finalize the task list until all questions are resolved.

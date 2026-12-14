@@ -74,7 +74,7 @@ I will analyze and suggest additional improvements.
 **Commands**:
 - Question: Ask freely
 - "Add task": Request task addition
-- "Verification complete": End conversation, generate final report
+- "Verification complete" (or the same in the user's language): End conversation, generate final report
 ```
 
 ---
@@ -128,7 +128,7 @@ Would you like to add these? (yes/no)"
 
 ## Completion
 
-**On "Verification complete" input**:
+**On "Verification complete" input (or the same in the user's language)**:
 
 Generate outputs/validation/risk-analysis-report.md:
 ```markdown

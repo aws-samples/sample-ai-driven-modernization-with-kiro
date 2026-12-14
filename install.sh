@@ -558,7 +558,7 @@ doctor_harness() { # <harness>
 
   if [ ! -d "$dst" ]; then
     if [ "$DOCTOR_ALL" -eq 1 ]; then
-      say "$(product_name "$h"): not installed"
+      say "$(product_name "$h"): skill not installed here"
     else
       say "$(product_name "$h"): FAIL, not installed at ${dst#"$ROOT"/}"
       FAILED=1

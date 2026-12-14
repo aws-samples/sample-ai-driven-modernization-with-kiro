@@ -86,7 +86,7 @@ Feel free to ask questions about the database migration task list.
 **Commands**:
 - Question: Ask freely
 - "Add task": Request task addition
-- "Verification complete": End conversation, generate final report
+- "Verification complete" (or the same in the user's language): End conversation, generate final report
 ```
 
 ---
@@ -139,6 +139,6 @@ I will modify the task list to be DMS-based.
 
 ## Completion
 
-**On "Verification complete" input**:
+**On "Verification complete" input (or the same in the user's language)**:
 
 Generate outputs/validation/risk-analysis-report.md

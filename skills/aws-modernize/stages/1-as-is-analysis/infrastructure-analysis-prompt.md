@@ -31,7 +31,7 @@ Write the information needed and step-by-step plan for assessing the existing in
 
 After receiving my approval, you may execute the plan one step at a time. Mark the checkbox as complete after finishing each step.
 
-Tell me to type 'I have answered all infrastructure analysis questions in plan.md.' after completing all answers.
+Tell me to let you know when I have completed all answers, for example by typing 'I have answered all infrastructure analysis questions in plan.md.' or the same in my own language.
 
 **Follow-up question process**:
 After reviewing answers, if there is unclear or missing information, immediately write follow-up questions in plan.md and notify me: "I have added follow-up questions to plan.md. Please provide your answers." Do not generate the analysis document until all questions are resolved.
