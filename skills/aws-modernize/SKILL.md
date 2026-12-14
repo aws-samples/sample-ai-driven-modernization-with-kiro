@@ -28,6 +28,10 @@ Log all actions in `outputs/audit.md`. Create the file if it does not exist.
 
 **Record user input VERBATIM.** Do not summarize, paraphrase, extract keywords, or transform it in any way. Use `> ` blockquote format. This applies to stage-start prompts, answers to questions, approval or rejection responses, direction changes, and any other user input that triggers an action.
 
+**User input is only what the person typed.** Do not copy this skill's text, instruction files, or environment details into the log, even when your assistant delivers them to you inside a user message.
+
+**Take the time from the system clock**, for example with `date -u +%Y-%m-%dT%H:%M:%SZ`. Do not guess it.
+
 **Log format**:
 ```markdown
 ### [Task Name]
