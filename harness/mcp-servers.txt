@@ -1,0 +1,13 @@
+# Optional MCP servers, registered only with --mcp (install.sh) or -Mcp (install.ps1).
+# One server per line: name|command|arguments|environment
+#   name         letters, digits, hyphens and underscores only
+#   arguments    separated by spaces
+#   environment  KEY=VALUE pairs separated by spaces, may be empty
+# All servers start in read-only mode. To allow writes, register the server again yourself
+# with the write flags from its documentation.
+awslabs-aws-documentation|uvx|awslabs.aws-documentation-mcp-server@latest|FASTMCP_LOG_LEVEL=ERROR AWS_DOCUMENTATION_PARTITION=aws
+awslabs-cdk|uvx|awslabs.cdk-mcp-server@latest|FASTMCP_LOG_LEVEL=ERROR
+awslabs-terraform|uvx|awslabs.terraform-mcp-server@latest|FASTMCP_LOG_LEVEL=ERROR
+awslabs-eks|uvx|awslabs.eks-mcp-server@latest|FASTMCP_LOG_LEVEL=ERROR
+awslabs-ecs|uvx|--from awslabs-ecs-mcp-server ecs-mcp-server|FASTMCP_LOG_LEVEL=ERROR ALLOW_WRITE=false ALLOW_SENSITIVE_DATA=false
+playwright|npx|@playwright/mcp@latest|

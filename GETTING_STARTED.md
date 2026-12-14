@@ -1,56 +1,88 @@
 # Getting Started Guide
 
-This guide walks you through how to start workload modernization using the AI-Driven Modernization Prompt Sets.
+This guide walks you through starting a workload modernization with the `aws-modernize` skill.
 
 ## Prerequisites
 
-### 1. Required Tools
-- [ ] **Kiro CLI** installed (https://kiro.dev)
+### 1. Required tools
+- [ ] One AI coding assistant: **Claude Code**, **Codex CLI**, or **Kiro CLI**
 - [ ] **AWS CLI** configured (verify with `aws sts get-caller-identity`)
 - [ ] **Code repository** accessible (Git clone ready)
 
-### 2. Optional Tools (needed in Stage 5~6)
+### 2. Optional tools (needed in Stage 5~6)
 - [ ] Docker installed (for containerization)
 - [ ] IaC tool: AWS CDK (`cdk --version`) or Terraform (`terraform --version`)
 - [ ] DB connection info (for DB migration)
 
-### 2-1. Optional Skill (Stage 3 — AWS-branded architecture diagrams)
-- [ ] [aws-diagram-design](https://github.com/masangbeom/aws-diagram-design) skill installed at `~/.kiro/skills/aws-diagram-design/`
+### 2-1. Optional skill (Stage 3 — AWS-branded architecture diagrams)
+- [ ] [aws-diagram-design](https://github.com/masangbeom/aws-diagram-design) skill installed in your assistant
 
-With the skill installed, the approved To-Be architecture is rendered as an AWS-branded SVG diagram (official AWS Architecture Icons, VPC/subnet zone conventions, security-group boundaries) embedded in `outputs/architecture/to-be-architecture.md`. Without it, diagrams fall back to Mermaid only — still clean, just not branded.
+With the skill installed, the approved To-Be architecture is rendered as an AWS-branded SVG diagram (official AWS Architecture Icons, VPC/subnet zone conventions, security-group boundaries) embedded in `outputs/architecture/to-be-architecture.md`. Without it, diagrams fall back to Mermaid only.
 
-### 3. Input Document Preparation (Optional)
-Preparing these documents in advance speeds up the analysis. **If not prepared, AI will collect the necessary information via Q&A.**
+### 3. Input document preparation (optional)
+Preparing these documents in advance speeds up the analysis. **If not prepared, the assistant collects the necessary information via Q&A.**
 
 - `docs/project-info.md` — Project basic information (AWS account, region, code repository, etc.)
 - `docs/modernization-requirements.md` — Modernization requirements
 
-Refer to scenario-specific examples in the `examples/` directory for guidance.
+Templates and scenario examples ship inside the skill, in `templates/` and `examples/` of the installed skill directory. Ask the assistant to copy a template into `docs/` if you prefer to fill it in yourself.
 
-### 4. Environment Setup
+`docs/project-info.md` can hold account and repository details. Keep it out of version control.
+
+## Install
+
+Create a dedicated workspace directory, separate from the application repositories. The assistant clones each repository into `source-code/<repo>/` and creates `docs/`, `outputs/`, `infrastructure/` and `plan.md` there. One workspace can cover several applications that you modernize together.
+
+> Version 2 is in development on the `v2` branch and has no release yet. Until the first release, install from a clone:
+>
+> ```bash
+> git clone -b v2 https://github.com/aws-samples/sample-ai-driven-modernization-with-kiro.git
+> ./sample-ai-driven-modernization-with-kiro/install.sh --harness claude --project /path/to/my-modernization
+> ```
+
+macOS, Linux, or WSL:
 
 ```bash
-# Install Kiro CLI (macOS)
-brew install kiro-cli
+mkdir my-modernization && cd my-modernization
+curl -fsSL https://github.com/aws-samples/sample-ai-driven-modernization-with-kiro/releases/latest/download/install.sh \
+  | sh -s -- --harness claude
 ```
 
-## Getting Started
+Windows PowerShell:
+
+```powershell
+mkdir my-modernization; cd my-modernization
+& ([scriptblock]::Create((irm https://github.com/aws-samples/sample-ai-driven-modernization-with-kiro/releases/latest/download/install.ps1))) -Harness claude
+```
+
+Replace `claude` with `codex`, `kiro`, a comma-separated list, or `all`. Add `--mcp` (`-Mcp`) to register the optional MCP servers. See the [README](README.md#what-the-installer-writes) for every option.
+
+Check the result:
 
 ```bash
-# 1. Run Kiro CLI from the project directory
-kiro-cli chat
-
-# 2. Switch to the modernization agent
-/agent swap modernization-agent
-
-# 3. Type 'Let's start' and AI will guide you step by step
+curl -fsSL https://github.com/aws-samples/sample-ai-driven-modernization-with-kiro/releases/latest/download/install.sh \
+  | sh -s -- --doctor
 ```
 
-AI scans the `outputs/` directory to automatically detect current progress:
-- **New start**: Checks docs/ files and guides from Stage 1
+## Start
+
+Run your assistant from the workspace directory and invoke the skill.
+
+| Assistant | Start | Invoke |
+|---|---|---|
+| Claude Code | `claude` | `/aws-modernize` |
+| Codex CLI | `codex` | `$aws-modernize` |
+| Kiro CLI | `kiro-cli` | `/aws-modernize` |
+
+If the assistant was already open when you installed, start a new session so it picks up the skill.
+
+Kiro CLI loads workspace skills and steering files with its default agent. A custom agent needs `skill://.kiro/skills/*/SKILL.md` and `file://.kiro/steering/**/*.md` in its `resources` to see them.
+
+The assistant scans the `outputs/` directory to detect current progress:
+- **New start**: Checks the `docs/` files and guides you from Stage 1
 - **Resume**: Detects previous Stage outputs and proposes the next Stage
 
-## Step-by-Step Flow
+## Step-by-step flow
 
 ```
 Stage 1: As-Is Analysis (Application, DB, Infrastructure)
@@ -66,66 +98,55 @@ Stage 5: Pre-Execution Validation
 Stage 6: Task Execution
 ```
 
-After each Stage is complete, AI automatically proposes the next Stage. Simply respond with "Please proceed."
+After each Stage is complete, the assistant proposes the next Stage. Respond with "Please proceed."
 
-### Context Reset Between Stages (Optional)
+### Context reset between Stages (optional)
 
-If conversation history from previous Stages has accumulated significantly, AI reasoning quality may degrade. If you notice response quality declining, we recommend resetting context with the `/clear` command.
+If conversation history from previous Stages has accumulated significantly, AI reasoning quality may degrade. If you notice response quality declining, reset the context with your assistant's command for a cleared or new conversation, for example `/clear`.
 
-```bash
-/clear
-```
+After resetting, invoke `aws-modernize` again. The assistant loads the previous Stage's output documents and continues where you left off.
 
-After resetting, just let AI know and it will load the previous Stage's output documents to continue where you left off.
+## Modernization scenario selection (Stage 4)
 
-## Modernization Scenario Selection (Stage 4)
-
-| Scenario | Best For |
+| Scenario | Best for |
 |----------|----------|
 | **Amazon ECS** | Simple container orchestration, AWS-native, quick start |
 | **Amazon EKS** | Kubernetes standard, complex workloads, multi-cloud considerations |
 | **Managed DB** | Data reliability first priority, Aurora/RDS migration |
 
-## Example References
+## Example references
 
-Check the `examples/` directory for `docs/` file writing examples:
+The installed skill directory holds `docs/` writing examples in `examples/`:
 
 - **E-Commerce Platform**: 3-tier web application modernization
 - **SaaS Platform**: Background Worker optimization
 - **Healthcare System**: AWS cloud modernization
 
-## Manual Progression for Advanced Users
+## Jumping to a specific Stage
 
-To start a specific Stage directly instead of auto-progression, paste the content of the corresponding prompt file into Kiro CLI:
+To start a specific Stage instead of following the proposed order, name it when you invoke the skill:
 
 ```
-prompts/1-as-is-analysis/application-analysis-prompt.md
-prompts/2-requirement-analysis/requirement-analysis-prompt.md
-prompts/3-to-be-architecture-design/architecture-design-prompt.md
-prompts/4-make-task-lists/move-to-container-using-ecs-prompt.md
-prompts/5-pre-execution-validation/1-automatic-validation-prompt.md
-prompts/6-task-actions/ecs-path/start-move-to-container-using-ecs-prompt.md
+/aws-modernize Start Stage 3 (To-Be Architecture Design)
 ```
 
-## Important Notes
+Prerequisites and approval gates still apply. For example, Stage 4 needs an approved To-Be architecture.
 
-- ✅ Provide accurate information when AI asks
+## Important notes
+
+- ✅ Provide accurate information when the assistant asks
 - ✅ Review and approve plans before execution
 - ✅ Validate after each step completion
-- ❌ Do not allow AI to make arbitrary assumptions
+- ❌ Do not allow the assistant to make arbitrary assumptions
 - ❌ Do not execute multiple stages at once
 
-## Useful Kiro CLI Commands
+## Update and remove
 
-| Command | Description |
-|---------|-------------|
-| `/agent swap modernization-agent` | Switch to modernization agent |
-| `/clear` | Reset context (recommended between Stages) |
-| `/help` | View help |
-| `/quit` | Exit |
+- **Update**: run the installer again. Files you changed are copied to `.aws-modernize-backup/` first.
+- **Remove**: run the installer with `--uninstall --harness <list>` (`-Uninstall -Harness <list>` on Windows). Your `outputs/`, `docs/` and `source-code/` stay.
 
-## Next Steps
+## Next steps
 
-- [Prompt Engineering Guide](.kiro/skills/common/prompt-engineering.md): How to write prompts
-- [Modernization Guidelines](.kiro/skills/common/modernization-guidelines.md): Modernization principles
-- [Example Projects](examples/): Various scenario references
+- [Prompt Engineering Guide](skills/aws-modernize/references/prompt-engineering.md): How to write prompts
+- [Modernization Guidelines](skills/aws-modernize/references/modernization-guidelines.md): Modernization principles
+- [Example Projects](skills/aws-modernize/examples/): Various scenario references

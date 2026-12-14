@@ -1,12 +1,6 @@
-# Files containing sensitive information
-docs/project-info.md
+# Release files built by scripts/package-release.sh
+dist/
 
-# Environment-specific config files
-*.local.md
-*-local.md
-
-#
+# OS and editor files
 .DS_Store
-
-#
 .vscode
